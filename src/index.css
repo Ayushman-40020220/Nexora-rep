@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================================
+   NEXORA SIGNATURE DESIGN SYSTEM
+   Warm Porcelain + Obsidian Command Rail (Light)
+   Carbon Glass + Luminous Signal (Dark)
+   ===================================================================== */
+
+:root,
+:root[data-accent='cobalt'] {
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: rgba(37, 99, 235, 0.09);
+  --brand-ink: #1d4ed8;
+  --brand-glow: rgba(37, 99, 235, 0.42);
+  --brand-secondary: #0d9488;
+  --brand-grad: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+  --aurora-a: rgba(37, 99, 235, 0.08);
+  --aurora-b: rgba(13, 148, 136, 0.07);
+}
+
+:root[data-accent='emerald'] {
+  --brand: #059669;
+  --brand-hover: #047857;
+  --brand-soft: rgba(5, 150, 105, 0.1);
+  --brand-ink: #047857;
+  --brand-glow: rgba(5, 150, 105, 0.42);
+  --brand-secondary: #0284c7;
+  --brand-grad: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+  --aurora-a: rgba(5, 150, 105, 0.09);
+  --aurora-b: rgba(2, 132, 199, 0.07);
+}
+
+:root[data-accent='violet'] {
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-soft: rgba(124, 58, 237, 0.1);
+  --brand-ink: #6d28d9;
+  --brand-glow: rgba(124, 58, 237, 0.42);
+  --brand-secondary: #db2777;
+  --brand-grad: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  --aurora-a: rgba(124, 58, 237, 0.085);
+  --aurora-b: rgba(236, 72, 153, 0.06);
+}
+
+:root[data-accent='copper'] {
+  --brand: #ea580c;
+  --brand-hover: #c2410c;
+  --brand-soft: rgba(234, 88, 12, 0.1);
+  --brand-ink: #c2410c;
+  --brand-glow: rgba(234, 88, 12, 0.4);
+  --brand-secondary: #d97706;
+  --brand-grad: linear-gradient(135deg, #ea580c 0%, #eab308 100%);
+  --aurora-a: rgba(234, 88, 12, 0.08);
+  --aurora-b: rgba(217, 119, 6, 0.07);
+}
+
+:root {
+  --bg-canvas: #f2f3ef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #ebede7;
+  --bg-hover: #eef0ea;
+  --border-default: rgba(13, 17, 23, 0.085);
+  --border-strong: rgba(13, 17, 23, 0.16);
+  --text-primary: #0d1117;
+  --text-secondary: #3f4856;
+  --text-muted: #667085;
+  --ring-color: color-mix(in srgb, var(--brand) 25%, transparent);
+
+  /* Architectural Obsidian Command Rail (contrasts brilliantly with porcelain canvas!) */
+  --rail-bg: #0c1017;
+  --rail-border: rgba(255, 255, 255, 0.08);
+  --rail-hover: rgba(255, 255, 255, 0.065);
+  --rail-ink: #f4f6fa;
+  --rail-muted: #8492a6;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #07090e;
+  --bg-surface: #10141d;
+  --bg-elevated: #151b27;
+  --bg-subtle: #18202f;
+  --bg-hover: #1b2435;
+  --border-default: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text-primary: #f4f6fb;
+  --text-secondary: #a4b1c6;
+  --text-muted: #78869c;
+
+  --rail-bg: #0c1018;
+  --rail-border: rgba(255, 255, 255, 0.09);
+  --rail-hover: rgba(255, 255, 255, 0.07);
+  --rail-ink: #f4f6fb;
+  --rail-muted: #7e8ca1;
+
+  --aurora-a: color-mix(in srgb, var(--brand) 16%, transparent);
+  --aurora-b: color-mix(in srgb, var(--brand-secondary) 11%, transparent);
+
+  color-scheme: dark;
+}
+
+.dark[data-accent='cobalt'] {
+  --brand: #3b82f6;
+  --brand-hover: #60a5fa;
+  --brand-soft: rgba(59, 130, 246, 0.16);
+  --brand-ink: #93c5fd;
+}
+.dark[data-accent='emerald'] {
+  --brand: #10b981;
+  --brand-hover: #34d399;
+  --brand-soft: rgba(16, 185, 129, 0.16);
+  --brand-ink: #6ee7b7;
+}
+.dark[data-accent='violet'] {
+  --brand: #8b5cf6;
+  --brand-hover: #a78bfa;
+  --brand-soft: rgba(139, 92, 246, 0.18);
+  --brand-ink: #c4b5fd;
+}
+.dark[data-accent='copper'] {
+  --brand: #f97316;
+  --brand-hover: #fb923c;
+  --brand-soft: rgba(249, 115, 22, 0.18);
+  --brand-ink: #fdba74;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  * {
+    border-color: var(--border-default);
+  }
+}
+
+/* Signature subtle ambient aurora + architectural dot canvas */
+.nexora-canvas-bg {
+  position: relative;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 88% -8%, var(--aurora-a), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 14% 0%, var(--aurora-b), transparent 60%),
+    radial-gradient(rgba(100, 116, 139, 0.11) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Signature Brand Gradient Helpers */
+.bg-brand-grad {
+  background-image: var(--brand-grad);
+}
+
+.text-brand-grad {
+  background-image: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined enterprise scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+/* Focus ring consistency */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring-color);
+  border-color: var(--brand);
+}
+
+/* Keyboard shortcut cap */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 5px;
+  box-shadow: inset 0 -1px 0 var(--border-default);
+}
+
+/* Subtle dot pattern for empty states */
+.bg-grid-subtle {
+  background-image: radial-gradient(var(--border-strong) 0.9px, transparent 0.9px);
+  background-size: 18px 18px;
+}
+
+/* Specular obsidian glass rail surface */
+.rail-surface {
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 46%),
+    var(--rail-bg);
+  box-shadow: 0 22px 48px -20px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--rail-border);
+}
+
+/* Hero Bento Mesh Surface */
+.hero-surface {
+  background:
+    radial-gradient(ellipse 75% 75% at 100% 0%, var(--aurora-a), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, var(--aurora-b), transparent 65%),
+    var(--bg-surface);
+}
+
+/* Live pulsing beacon dot */
+.beacon-dot {
+  position: relative;
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+}
+.beacon-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #10b981;
+  animation: pulseSoft 2s ease-in-out infinite;
+  opacity: 0.7;
+}
+.beacon-dot::after {
+  content: '';
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #10b981;
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-card shadow-card relative;
+    background-clip: padding-box;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-line-strong hover:-translate-y-[1px];
+  }
+  .card-hover:hover {
+    box-shadow: 0 4px 12px -4px rgba(13, 17, 23, 0.08), 0 18px 34px -20px rgba(13, 17, 23, 0.2);
+  }
+  .dark .card-hover:hover {
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(148, 163, 184, 0.16);
+  }
+
+  .input-base {
+    @apply w-full h-9 px-3 text-[13px] rounded-control bg-surface text-ink placeholder:text-ink-muted border border-line transition-all focus:outline-none focus:border-brand focus:ring-2 focus:ring-[var(--ring-color)] disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .select-base {
+    @apply h-9 px-3 pr-8 text-[13px] rounded-control bg-surface text-ink border border-line transition-all focus:outline-none focus:border-brand focus:ring-2 focus:ring-[var(--ring-color)] cursor-pointer;
+  }
+
+  .textarea-base {
+    @apply w-full px-3 py-2 text-[13px] rounded-control bg-surface text-ink placeholder:text-ink-muted border border-line transition-all focus:outline-none focus:border-brand focus:ring-2 focus:ring-[var(--ring-color)] resize-y;
+  }
+
+  .label-base {
+    @apply block text-[12px] font-medium text-ink-secondary mb-1.5;
+  }
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print styles for Invoice PDF preview */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: #0f172a !important;
+    padding: 32px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
